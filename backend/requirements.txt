@@ -1,0 +1,68 @@
+# FastAPI Backend Requirements
+# Pinned to exact versions to prevent future breakage.
+
+# =============================================================================
+# FastAPI
+# =============================================================================
+fastapi==0.135.1
+uvicorn[standard]==0.41.0
+pydantic==2.12.5
+pydantic-settings==2.13.1
+
+# =============================================================================
+# AgentCore SDK (replaces in-memory agents)
+# =============================================================================
+bedrock-agentcore==1.4.3
+
+# =============================================================================
+# AWS SDK
+# =============================================================================
+# NOTE: 1.43.6 is the first release that ships the `devops-agent` service
+# model (endpoint prefix aidevops, API version 2026-01-01), which the
+# DevOps Agent Space provisioner in
+# app/services/devops_agent_space_provisioner.py relies on. 1.42.x ships
+# only the narrower `aiops` and `devops-guru` services and will raise
+# UnknownServiceError on every check_agent_space_status call, leaving the
+# UI's right-rail indicator stuck on "Topology building" forever. Do not
+# downgrade without first verifying `boto3.client("devops-agent")`
+# instantiates cleanly.
+boto3==1.43.6
+botocore==1.43.6
+
+# =============================================================================
+# Authentication (existing)
+# =============================================================================
+PyJWT[crypto]==2.12.0
+python-multipart==0.0.29
+
+# =============================================================================
+# Utils
+# =============================================================================
+requests==2.33.0
+python-dotenv==1.2.2
+httpx==0.28.1
+
+# =============================================================================
+# Agent Dependencies - REMOVED (agents run in AgentCore Runtime)
+# =============================================================================
+# The following dependencies are NO LONGER needed in backend:
+# - strands-agents (runs in Runtime container, not backend)
+# - strands-agents-tools (runs in Runtime container)
+# - strands-agents-builder (runs in Runtime container)
+# - mcp (runs in Runtime container)
+#
+# Backend now invokes agents via boto3.invoke_agent_runtime()
+# See: agents/runtime/requirements.txt for Runtime container deps
+
+# Keep parsedatetime for date parsing utilities in backend
+parsedatetime==2.6
+
+# =============================================================================
+# CORS
+# =============================================================================
+fastapi-cors==0.0.6
+
+# =============================================================================
+# Lambda deployment (optional)
+# =============================================================================
+mangum==0.21.0

@@ -1,0 +1,13 @@
+# cloudwatch MCP server — pinned to exact versions to prevent future breakage.
+#
+# NOTE: boto3 is intentionally held at 1.42.47 here, lower than the rest of
+# the platform (1.42.96). The awslabs.cloudwatch-mcp-server==0.0.19 package
+# was validated against 1.42.47 upstream; bumping boto3 without first
+# re-validating that awslabs release has caused tool registration
+# regressions. This MCP server does not need the `devops-agent` service
+# model, so the older pin is safe.
+mcp==1.26.0
+awslabs.cloudwatch-mcp-server==0.0.19
+boto3==1.42.47
+botocore==1.42.47
+pydantic==2.12.5

@@ -1,0 +1,5 @@
+# aws-knowledge MCP server — pinned to exact versions to prevent future
+# breakage. This server does not call AWS APIs (it is a thin HTTP client to
+# the AWS documentation knowledge base), so no boto3 pin is needed.
+mcp==1.26.0
+httpx==0.28.1

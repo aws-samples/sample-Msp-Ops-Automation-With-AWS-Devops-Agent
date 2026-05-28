@@ -1,0 +1,36 @@
+# DevOps Agent A2A Runtime requirements.
+# Pinned to exact versions to prevent future breakage.
+
+# Strands Agents with A2A support
+strands-agents==1.29.0
+
+# AgentCore SDK and tools
+bedrock-agentcore==1.4.3
+strands-agents-tools==0.2.22
+
+# A2A SDK for protocol support
+a2a-sdk==0.3.24
+
+# HTTP clients
+httpx==0.28.1
+requests==2.32.5
+
+# AWS SDK
+# NOTE: boto3 1.43.6 is the first release that ships the `devops-agent`
+# service model (endpoint prefix aidevops, API version 2026-01-01).
+# 1.42.x ships only `aiops` and `devops-guru` — neither is the right
+# service for this specialist. Do not downgrade without first verifying
+# `boto3.client("devops-agent")` instantiates without UnknownServiceError;
+# regressing the pin makes every DevOps tool call fail at import time and
+# silently freezes the UI on "Topology building".
+boto3==1.43.6
+botocore==1.43.6
+
+# Web framework for A2A server
+fastapi==0.135.1
+uvicorn==0.41.0
+
+# MCP client — pulled in transitively by context_tools.py. Not used directly
+# by devops_client.py (DevOps Agent has no MCP front-end; we talk to boto3),
+# but the copied context_tools.py imports strands.tools.mcp helpers.
+mcp==1.26.0
