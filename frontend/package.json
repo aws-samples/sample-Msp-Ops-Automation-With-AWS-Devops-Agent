@@ -35,12 +35,12 @@
     "@types/react-dom": "18.3.7",
     "@typescript-eslint/eslint-plugin": "8.56.1",
     "@typescript-eslint/parser": "8.56.1",
-    "@vitejs/plugin-react": "4.7.0",
+    "@vitejs/plugin-react": "6.0.2",
     "eslint": "9.39.3",
     "eslint-plugin-react-hooks": "5.2.0",
     "eslint-plugin-react-refresh": "0.4.26",
     "typescript": "5.9.3",
-    "vite": "^6.4.2",
+    "vite": "^8.0.16",
     "vite-plugin-node-polyfills": "0.26.0"
   }
 }
