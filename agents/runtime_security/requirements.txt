@@ -4,7 +4,7 @@
 strands-agents==1.29.0
 
 # AgentCore SDK and tools
-bedrock-agentcore==1.4.3
+bedrock-agentcore==1.6.1
 strands-agents-tools==0.2.22
 
 # A2A SDK for protocol support
