@@ -24,4 +24,4 @@ fastapi==0.135.1
 uvicorn==0.41.0
 
 # MCP client
-mcp==1.26.0
+mcp==1.28.1
